@@ -22,6 +22,10 @@ LANGS = {
 }
 SPELL_KEYS = ["Q", "W", "E", "R"]
 
+# Data Dragon flags these for Summoner's Rift, but they are only sold in other modes:
+# the four Guardian's items (ARAM) and Cappa Juice.
+OTHER_MODE_ITEMS = {"2051", "2141", "3112", "3177", "3184"}
+
 TOOLTIP_VOID = {"br", "hr"}
 TOOLTIP_TAGS = {
     "br": ("br", None),
@@ -146,6 +150,8 @@ class TooltipSanitizer(HTMLParser):
 def sanitize_tooltip(html: str) -> str:
     if not html:
         return ""
+    # A few runes ship unfilled placeholders such as @HealAmount@.
+    html = re.sub(r"@[^@\s<>]+@", "X", html)
     parser = TooltipSanitizer()
     parser.feed(html)
     parser.close()
@@ -289,41 +295,43 @@ def merge_champion_spells(
     return merged
 
 
-def is_shadow_variant(item_id: str, all_ids: set[str]) -> bool:
-    if item_id.startswith("32") and len(item_id) > 4 and item_id[2:] in all_ids:
-        return True
-    if item_id.startswith("66") and len(item_id) > 4 and item_id[2:] in all_ids:
-        return True
-    if len(item_id) > 4 and item_id.endswith("66") and item_id[:-2] in all_ids:
-        return True
-    return False
+def is_other_mode_item(item_id: str) -> bool:
+    # Summoner's Rift items use four-digit ids; longer ids are copies for other modes.
+    return len(item_id) > 4 or item_id in OTHER_MODE_ITEMS
 
 
-def classify_item_tier(item: dict) -> str:
+def classify_item_tier(item: dict, all_items: dict[str, dict]) -> str:
     tags = set(item.get("tags") or [])
     name = item.get("name", "")
+    builds_into = item.get("into") or []
+    builds_from = item.get("from") or []
 
     if "Trinket" in tags:
         return "trinket"
     if "Consumable" in tags or name == "Control Ward":
         return "consumable"
-    if any(token in name for token in ("Potion", "Elixir", "Juice", "Biscuit", "Soda")):
+    if any(token in name for token in ("Potion", "Elixir")):
         return "consumable"
-    if "Boots" in tags:
+    if "Boots" in tags or any(
+        "Boots" in (all_items.get(part, {}).get("tags") or []) for part in builds_from
+    ):
         return "boots"
-    if "Lane" in tags:
+    # Long Sword is tagged "Lane" too, but it is a component of many items.
+    if "Lane" in tags and len(builds_into) <= 1:
+        return "starter"
+    if "Jungle" in tags and not builds_from:
         return "starter"
 
     depth = item.get("depth", 0)
+    # Some finished items (Infinity Edge, Rabadon's Deathcap) are only two steps deep.
+    if depth >= 3 or (depth == 2 and not builds_into):
+        return "legendary"
     if depth == 2:
         return "epic"
-    if depth >= 3:
-        return "legendary"
     return "basic"
 
 
 def extract_items(payload: dict) -> dict[str, dict]:
-    all_ids = set(payload["data"].keys())
     rows: dict[str, dict] = {}
     for item_id, item in payload["data"].items():
         maps = item.get("maps") or {}
@@ -331,11 +339,11 @@ def extract_items(payload: dict) -> dict[str, dict]:
             "key": item_id,
             "name": item["name"],
             "icon_ref": item["image"]["full"],
-            "item_tier": classify_item_tier(item),
+            "item_tier": classify_item_tier(item, payload["data"]),
             "purchasable": bool(item.get("gold", {}).get("purchasable", True)),
             "gold_total": int(item.get("gold", {}).get("total") or 0),
             "description": item.get("description") or "",
-            "is_shadow": is_shadow_variant(item_id, all_ids),
+            "other_mode": is_other_mode_item(item_id),
             "on_sr": bool(maps.get("11")),
         }
     return rows
@@ -348,6 +356,8 @@ def extract_summoner_spells(payload: dict) -> dict[str, dict]:
             "name": spell["name"],
             "icon_ref": spell["image"]["full"],
             "on_sr": "CLASSIC" in (spell.get("modes") or []),
+            "description": spell.get("description") or "",
+            "cooldown": int(float(spell["cooldown"][0])) if spell.get("cooldown") else 0,
         }
         for spell_id, spell in payload["data"].items()
     }
@@ -366,6 +376,7 @@ def extract_runes(payload: list) -> dict[str, dict[str, str]]:
                     "icon_ref": rune["icon"],
                     "tree_id": tree_id,
                     "tree_name": tree["name"],
+                    "tree_icon_ref": tree["icon"],
                     "slot": str(slot_index),
                     "slot_order": str(rune_index),
                     "rune_type": "rune",
@@ -412,7 +423,7 @@ def build_champion_rows(
 def build_item_rows(version: str, maps: dict[str, dict]) -> list[dict]:
     rows: list[dict] = []
     for item_id, info in maps["en"].items():
-        if not info.get("on_sr") or not info.get("purchasable") or info.get("is_shadow"):
+        if not info.get("on_sr") or not info.get("purchasable") or info.get("other_mode"):
             continue
         rows.append(
             {
@@ -440,7 +451,9 @@ def build_spell_rows(version: str, maps: dict[str, dict]) -> list[dict]:
                 "id": spell_id,
                 "key": info["key"],
                 **names_for(maps, spell_id),
+                "cooldown": info.get("cooldown", 0),
                 "icon": icon_url(version, "summoner_spell", info.get("icon_ref", "")),
+                **tooltip_for(maps, spell_id, "description"),
             }
         )
     return rows
@@ -460,6 +473,7 @@ def build_rune_rows(version: str, maps: dict[str, dict]) -> list[dict]:
                 "tree_en": info.get("tree_name", ""),
                 "tree_ko": maps["ko"].get(rune_id, {}).get("tree_name", ""),
                 "tree_zh_TW": maps["zh_TW"].get(rune_id, {}).get("tree_name", ""),
+                "tree_icon": icon_url(version, "rune", info.get("tree_icon_ref", "")),
                 "slot": info.get("slot", ""),
                 "slot_order": info.get("slot_order", ""),
                 "icon": icon_url(version, "rune", info.get("icon_ref", "")),

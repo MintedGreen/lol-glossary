@@ -1,211 +1,51 @@
 <!DOCTYPE html>
-<html lang="zh-Hant">
+<html lang="zh-Hant-TW">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>LoL Glossary · EN / KO / 台灣中文</title>
-    <link rel="stylesheet" href="styles.css?v=20260829i" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>LoL 三語名詞對照</title>
+    <meta name="description" content="英雄聯盟召喚峽谷的英雄、技能、道具、召喚師技能與符文，繁體中文、英文、韓文官方名稱對照。" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230d6e63'/%3E%3Cpath d='M8 9h16M8 16h16M8 23h16' stroke='%23fff' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E" />
+    <link rel="stylesheet" href="styles.css?v=20261226" />
   </head>
-  <body class="landing">
-    <div class="page">
-      <header class="header">
-        <div class="header-top">
-          <div>
-            <h1>LoL Glossary</h1>
-            <p class="subtitle">English · Korean · 繁體中文 · Summoner's Rift</p>
-          </div>
-          <div class="meta-card">
-            <span class="meta-label">Patch</span>
-            <span id="patch-version" class="meta-value">—</span>
-          </div>
-        </div>
-
-        <div class="search-row">
-          <label class="search-field" for="search-input">
-            <span class="search-icon" aria-hidden="true">⌕</span>
-            <input
-              id="search-input"
-              type="search"
-              placeholder="Search English, Korean, 中文, or id…"
-              autocomplete="off"
-              spellcheck="false"
-            />
+  <body>
+    <div id="page">
+      <header class="top">
+        <div class="top-row">
+          <a class="brand" href="./">LoL 三語名詞</a>
+          <label class="search">
+            <span class="sr-only">搜尋名詞</span>
+            <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" /><path d="m13 13 4.5 4.5" /></svg>
+            <input id="search" type="search" placeholder="輸入中文、English 或 한국어" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" />
+            <kbd aria-hidden="true">/</kbd>
           </label>
-          <button id="clear-search" type="button" class="ghost-button">Clear</button>
+          <span class="patch">版本 <b id="patch">—</b></span>
         </div>
-
-        <nav id="category-tabs" class="tabs" aria-label="Categories"></nav>
+        <div class="top-row">
+          <nav id="tabs" class="tabs" aria-label="分類"></nav>
+          <div id="view" class="view" role="group" aria-label="顯示方式">
+            <button type="button" data-view="list">列表</button>
+            <button type="button" data-view="grid">圖示</button>
+          </div>
+        </div>
       </header>
 
       <main class="main">
-        <div id="results-bar" class="results-bar hidden">
-          <p id="results-summary">Loading glossary…</p>
-        </div>
-
-        <section id="champion-view" class="champion-view hidden" aria-label="Champions">
-          <div id="champion-grid" class="champion-grid"></div>
-          <div id="champion-detail" class="champion-detail hidden"></div>
-        </section>
-
-        <section id="item-view" class="item-view hidden" aria-label="Items">
-          <nav id="item-tier-tabs" class="item-tier-tabs" aria-label="Item tiers"></nav>
-          <div id="item-grid" class="item-grid"></div>
-          <div id="item-detail" class="item-detail hidden"></div>
-        </section>
-
-        <section id="summoner-view" class="summoner-view hidden" aria-label="Summoner Spells">
-          <div id="summoner-grid" class="summoner-grid"></div>
-          <div id="summoner-detail" class="summoner-detail hidden"></div>
-        </section>
-
-        <section id="rune-view" class="rune-view hidden" aria-label="Runes">
-          <div id="rune-groups" class="rune-groups"></div>
-          <div id="rune-detail" class="rune-detail hidden"></div>
-        </section>
-
-        <section id="search-view" class="search-view hidden" aria-label="Search results">
-          <p id="search-summary" class="search-summary"></p>
-          <div id="search-hits" class="search-hits"></div>
-          <div id="search-detail" class="search-detail hidden"></div>
-        </section>
-
-        <p id="empty-state" class="empty-state hidden">No matches found.</p>
+        <div id="tiers" class="tiers" role="group" aria-label="道具類別" hidden></div>
+        <p id="status" class="status" role="status"></p>
+        <div id="results"></div>
       </main>
 
-      <footer class="footer">
-        <p>
-          Data from
-          <a href="https://developer.riotgames.com/docs/lol" target="_blank" rel="noreferrer">Riot Data Dragon</a>.
-        </p>
+      <footer class="foot">
+        資料來源：<a href="https://developer.riotgames.com/docs/lol" target="_blank" rel="noreferrer">Riot Data Dragon</a>，僅收錄召喚峽谷。本站與 Riot Games 無隸屬關係。
       </footer>
     </div>
 
-    <template id="search-hit-template">
-      <article class="search-hit">
-        <button type="button" class="search-hit-main">
-          <span class="chip"></span>
-          <img class="search-hit-icon" alt="" loading="lazy" width="48" height="48" />
-          <span class="search-hit-names">
-            <span class="en"></span>
-            <span class="sep">·</span>
-            <span class="ko"></span>
-            <span class="sep">·</span>
-            <span class="zh"></span>
-          </span>
-        </button>
-      </article>
-    </template>
+    <aside id="detail" class="detail" aria-label="詳細資料"></aside>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-    <template id="champion-tile-template">
-      <button type="button" class="champion-tile">
-        <img class="champion-tile-icon" alt="" loading="lazy" width="60" height="60" />
-      </button>
-    </template>
-
-    <template id="champion-detail-template">
-      <article class="champion-detail-card">
-        <button type="button" class="champion-detail-close" aria-label="Close">×</button>
-        <div class="champion-detail-header">
-          <img class="champion-detail-icon" alt="" width="48" height="48" />
-          <div class="champion-detail-heading">
-            <h2 class="champion-detail-title en"></h2>
-            <p class="champion-detail-subtitle">
-              <span class="ko"></span>
-              <span class="sep">·</span>
-              <span class="zh"></span>
-            </p>
-          </div>
-        </div>
-        <section class="champion-spells">
-          <h3 class="champion-spells-title">Abilities</h3>
-          <div class="champion-spells-list"></div>
-        </section>
-      </article>
-    </template>
-
-    <template id="item-tile-template">
-      <button type="button" class="item-tile">
-        <img class="item-tile-icon" alt="" loading="lazy" width="48" height="48" />
-      </button>
-    </template>
-
-    <template id="item-detail-template">
-      <article class="item-detail-card">
-        <button type="button" class="item-detail-close" aria-label="Close">×</button>
-        <div class="item-detail-header">
-          <img class="item-detail-icon" alt="" width="48" height="48" />
-          <div class="item-detail-heading">
-            <h2 class="item-detail-title en"></h2>
-            <p class="item-detail-subtitle">
-              <span class="ko"></span>
-              <span class="sep">·</span>
-              <span class="zh"></span>
-            </p>
-            <p class="item-gold" hidden></p>
-          </div>
-        </div>
-        <div class="detail-lang-tabs" role="tablist" aria-label="Description language">
-          <button type="button" data-lang="en">EN</button>
-          <button type="button" data-lang="ko">한국어</button>
-          <button type="button" data-lang="zh_TW">繁體中文</button>
-        </div>
-        <div class="entry-tooltip"></div>
-      </article>
-    </template>
-
-    <template id="summoner-tile-template">
-      <button type="button" class="summoner-tile">
-        <img class="summoner-tile-icon" alt="" loading="lazy" width="48" height="48" />
-      </button>
-    </template>
-
-    <template id="summoner-detail-template">
-      <article class="summoner-detail-card">
-        <button type="button" class="summoner-detail-close" aria-label="Close">×</button>
-        <div class="summoner-detail-header">
-          <img class="summoner-detail-icon" alt="" width="48" height="48" />
-          <div class="summoner-detail-heading">
-            <h2 class="summoner-detail-title en"></h2>
-            <p class="summoner-detail-subtitle">
-              <span class="ko"></span>
-              <span class="sep">·</span>
-              <span class="zh"></span>
-            </p>
-          </div>
-        </div>
-      </article>
-    </template>
-
-    <template id="rune-tile-template">
-      <button type="button" class="rune-tile">
-        <img class="rune-tile-icon" alt="" loading="lazy" width="40" height="40" />
-      </button>
-    </template>
-
-    <template id="rune-detail-template">
-      <article class="rune-detail-card">
-        <button type="button" class="rune-detail-close" aria-label="Close">×</button>
-        <div class="rune-detail-header">
-          <img class="rune-detail-icon" alt="" width="48" height="48" />
-          <div class="rune-detail-heading">
-            <h2 class="rune-detail-title en"></h2>
-            <p class="rune-detail-subtitle">
-              <span class="ko"></span>
-              <span class="sep">·</span>
-              <span class="zh"></span>
-            </p>
-          </div>
-        </div>
-        <div class="detail-lang-tabs" role="tablist" aria-label="Description language">
-          <button type="button" data-lang="en">EN</button>
-          <button type="button" data-lang="ko">한국어</button>
-          <button type="button" data-lang="zh_TW">繁體中文</button>
-        </div>
-        <div class="entry-tooltip"></div>
-      </article>
-    </template>
-
-    <script src="data/glossary.js?v=16.24.1"></script>
-    <script src="app.js?v=20260829i"></script>
+    <script src="data/glossary.js?v=16.24.1-2"></script>
+    <script src="app.js?v=20261226"></script>
   </body>
 </html>

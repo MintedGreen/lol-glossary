@@ -8,11 +8,13 @@ Data comes from [Riot Data Dragon](https://developer.riotgames.com/docs/lol). Th
 
 ## Features
 
-- Search English, Korean, Traditional Chinese, ids, titles, and rune trees at once
-- Browse by Champions, Items, Summoner Spells, or Runes
-- Shareable URLs such as `?q=vayne` or `?q=vayne&cat=champion`
+- Search in English, Korean, or Traditional Chinese, including champion titles, ability names, and rune paths. Spaces and punctuation don't matter: `khazix` finds Kha'Zix
+- Browse champions, items (by tier), summoner spells, and runes, as a list or as icons
+- Open an entry for its abilities or description, and click any name to copy it
+- Shareable URLs such as `?q=vayne` or `?cat=item&t=legendary`
+- Works on phones and follows the system's light or dark theme
 
-The homepage shows only the search header until you type a query or pick a category.
+Only Summoner's Rift content is included. Items that Data Dragon mislabels as Summoner's Rift (Arena and ARAM items) are filtered out in `generate_lol_glossary.py`.
 
 ## Generate data
 

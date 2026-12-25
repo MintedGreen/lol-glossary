@@ -10,7 +10,7 @@ item,1028,1028,Ruby Crystal,루비 수정,紅水晶,basic
 item,1029,1029,Cloth Armor,천 갑옷,布甲,basic
 item,1031,1031,Chain Vest,쇠사슬 조끼,鎖子甲,epic
 item,1033,1033,Null-Magic Mantle,마법무효화의 망토,抗魔斗篷,basic
-item,1036,1036,Long Sword,롱소드,長劍,starter
+item,1036,1036,Long Sword,롱소드,長劍,basic
 item,1037,1037,Pickaxe,곡괭이,十字鎬,basic
 item,1038,1038,B. F. Sword,B.F. 대검,暴風之劍,basic
 item,1042,1042,Dagger,단검,短劍,basic
@@ -25,9 +25,9 @@ item,1058,1058,Needlessly Large Rod,쓸데없이 큰 지팡이,巨型魔棒,basi
 item,1082,1082,Dark Seal,암흑의 인장,黑暗玉璽,starter
 item,1083,1083,Cull,수확의 낫,剔除鐮刀,starter
 item,1086,1086,Doran's Bow,도란의 활,多蘭之弓,starter
-item,1101,1101,Scorchclaw Pup,새끼 화염발톱,熾爪幼犬,basic
-item,1102,1102,Gustwalker Hatchling,새끼 바람돌이,馭風幼狐,basic
-item,1103,1103,Mosstomper Seedling,새끼 이끼쿵쿵이,重踏幼螈,basic
+item,1101,1101,Scorchclaw Pup,새끼 화염발톱,熾爪幼犬,starter
+item,1102,1102,Gustwalker Hatchling,새끼 바람돌이,馭風幼狐,starter
+item,1103,1103,Mosstomper Seedling,새끼 이끼쿵쿵이,重踏幼螈,starter
 item,1120,1120,Doran's Helm,도란의 투구,多蘭之盔,starter
 item,2003,2003,Health Potion,체력 물약,生命藥水,consumable
 item,2019,2019,Steel Sigil,강철 인장,鋼鐵紋章,epic
@@ -35,13 +35,11 @@ item,2020,2020,The Brutalizer,야수화,兇殘之柄,epic
 item,2021,2021,Tunneler,땅굴 채굴기,鑽掘機,epic
 item,2022,2022,Glowing Mote,빛나는 티끌,發光結晶,basic
 item,2031,2031,Refillable Potion,충전형 물약,回復藥水,consumable
-item,2051,2051,Guardian's Horn,수호자의 뿔피리,保衛者號角,starter
 item,2055,2055,Control Ward,제어 와드,控域守衛,consumable
 item,2065,2065,Shurelya's Battlesong,슈렐리아의 군가,蘇瑞亞的戰歌,legendary
 item,2138,2138,Elixir of Iron,강철의 영약,抗擊藥劑,consumable
 item,2139,2139,Elixir of Sorcery,마법의 영약,巫魔藥劑,consumable
 item,2140,2140,Elixir of Wrath,분노의 영약,憤怒藥劑,consumable
-item,2141,2141,Cappa Juice,카파 주스,帽帽果汁,consumable
 item,2420,2420,Seeker's Armguard,추적자의 팔목 보호대,探索者護腕,epic
 item,2421,2421,Shattered Armguard,부서진 팔목 보호대,破碎的護腕,epic
 item,2501,2501,Overlord's Bloodmail,지배자의 피갑옷,狂霸血甲,legendary
@@ -66,12 +64,12 @@ item,3009,3009,Boots of Swiftness,신속의 장화,輕靈之靴,boots
 item,3020,3020,Sorcerer's Shoes,마법사의 신발,法師之靴,boots
 item,3024,3024,Glacial Buckler,얼음 방패,冰川圓盾,epic
 item,3026,3026,Guardian Angel,수호 천사,守護天使,legendary
-item,3031,3031,Infinity Edge,무한의 대검,無盡之刃,epic
+item,3031,3031,Infinity Edge,무한의 대검,無盡之刃,legendary
 item,3032,3032,Yun Tal Wildarrows,윤 탈 야생화살,雲陶狂箭,legendary
 item,3033,3033,Mortal Reminder,필멸자의 운명,致死宣告,legendary
 item,3035,3035,Last Whisper,최후의 속삭임,最後耳語,epic
 item,3036,3036,Lord Dominik's Regards,도미닉 경의 인사,多明尼克的問候,legendary
-item,3041,3041,Mejai's Soulstealer,메자이의 영혼약탈자,靈魂竊取者,epic
+item,3041,3041,Mejai's Soulstealer,메자이의 영혼약탈자,靈魂竊取者,legendary
 item,3044,3044,Phage,탐식의 망치,淨蝕之槌,epic
 item,3046,3046,Phantom Dancer,유령 무희,幻影之舞,legendary
 item,3047,3047,Plated Steelcaps,판금 장화,鍍板鋼蓋,boots
@@ -98,7 +96,7 @@ item,3084,3084,Heartsteel,강철심장,雄心之鋼,legendary
 item,3085,3085,Runaan's Hurricane,루난의 허리케인,芮蘭颶風箭,legendary
 item,3086,3086,Zeal,열정의 검,狂熱雙刀,epic
 item,3087,3087,Statikk Shiv,스태틱의 단검,史提克彈簧刀,legendary
-item,3089,3089,Rabadon's Deathcap,라바돈의 죽음모자,死亡之帽,epic
+item,3089,3089,Rabadon's Deathcap,라바돈의 죽음모자,死亡之帽,legendary
 item,3091,3091,Wit's End,마법사의 최후,智慧末刃,legendary
 item,3094,3094,Rapid Firecannon,고속 연사포,衝擊火炮,legendary
 item,3095,3095,Stormrazor,폭풍갈퀴,狂暴利刃,legendary
@@ -109,7 +107,6 @@ item,3108,3108,Fiendish Codex,악마의 마법서,惡魔法典,epic
 item,3109,3109,Knight's Vow,기사의 맹세,騎士誓願,legendary
 item,3110,3110,Frozen Heart,얼어붙은 심장,冰霜之心,legendary
 item,3111,3111,Mercury's Treads,헤르메스의 발걸음,水星之靴,boots
-item,3112,3112,Guardian's Orb,수호자의 보주,保衛者冰玉,starter
 item,3113,3113,Aether Wisp,에테르 환영,蒼穹神火,epic
 item,3114,3114,Forbidden Idol,금지된 우상,禁忌之像,epic
 item,3115,3115,Nashor's Tooth,내셔의 이빨,納什之牙,legendary
@@ -141,14 +138,12 @@ item,3165,3165,Morellonomicon,모렐로노미콘,黑魔禁書,legendary
 item,3168,3168,Immortal Path,불멸의 길,不朽之道,boots
 item,3170,3170,Swiftmarch,신속행진,快速行軍,boots
 item,3171,3171,Crimson Lucidity,핏빛 명석함,血色法靴,boots
-item,3172,3172,Gunmetal Greaves,건메탈 군화,槍銅護脛,legendary
+item,3172,3172,Gunmetal Greaves,건메탈 군화,槍銅護脛,boots
 item,3173,3173,Chainlaced Crushers,사슬끈 분쇄자,鎖鍊軍靴,boots
 item,3174,3174,Armored Advance,무장 진격,裝甲戰靴,boots
 item,3175,3175,Spellslinger's Shoes,주문투척자의 신발,魔法使之鞋,boots
-item,3177,3177,Guardian's Blade,수호자의 검,保衛者之刃,starter
 item,3179,3179,Umbral Glaive,그림자 검,闇影戰戟,legendary
 item,3181,3181,Hullbreaker,선체파괴자,破船戰斧,legendary
-item,3184,3184,Guardian's Hammer,수호자의 망치,保衛者戰鎚,starter
 item,3190,3190,Locket of the Iron Solari,강철의 솔라리 펜던트,日輪的加冕,legendary
 item,3211,3211,Spectre's Cowl,망령의 두건,亡靈斗篷,epic
 item,3222,3222,Mikael's Blessing,미카엘의 축복,米凱的祝福,legendary
@@ -190,11 +185,6 @@ item,6616,6616,Staff of Flowing Water,흐르는 물의 지팡이,流水之杖,le
 item,6617,6617,Moonstone Renewer,월석 재생기,月之石再生裝置,legendary
 item,6620,6620,Echoes of Helia,헬리아의 메아리,希利亞的迴響,legendary
 item,6621,6621,Dawncore,새벽심장,破曉之核,legendary
-item,663056,663056,Demon King's Crown,불사대마왕의 왕관,魔王的王冠,basic
-item,663058,663058,Shield of Molten Stone,용암의 방패,熔岩護盾,basic
-item,663059,663059,Cloak of Starry Night,별빛밤 망토,星夜斗篷,basic
-item,663060,663060,Sword of the Divine,신성의 검,神聖之劍,basic
-item,663064,663064,Veigar's Talisman of Ascension,베이가의 승천의 부적,維迦的昇華護符,basic
 item,6631,6631,Stridebreaker,발걸음 분쇄기,步履破壞者,legendary
 item,6653,6653,Liandry's Torment,리안드리의 고통,黎安卓的折磨,legendary
 item,6655,6655,Luden's Echo,루덴의 메아리,盧登回音,legendary
@@ -204,9 +194,6 @@ item,6662,6662,Iceborn Gauntlet,얼어붙은 건틀릿,寒冰霸拳,legendary
 item,6664,6664,Hollow Radiance,공허한 광휘,虛偽光彩,legendary
 item,6665,6665,"Jak'Sho, The Protean",해신 작쇼,千變萬化之賈克修,legendary
 item,6670,6670,Noonquiver,절정의 화살,正午箭筒,epic
-item,667101,667101,Gambler's Blade,도박꾼의 칼날,賭徒之刀,basic
-item,667109,667109,Cruelty,잔혹 행위,殘忍,basic
-item,667112,667112,Flesheater,살점포식자,食肉者,basic
 item,6672,6672,Kraken Slayer,크라켄 학살자,海妖殺手,legendary
 item,6673,6673,Immortal Shieldbow,불멸의 철갑궁,不朽盾弓,legendary
 item,6675,6675,Navori Flickerblade,나보리 명멸검,那歐閃刃,legendary

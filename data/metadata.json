@@ -1,7 +1,7 @@
 {
   "version": "16.24.1",
   "source": "Riot Data Dragon",
-  "updatedAt": "2026-12-25T18:36:46Z",
+  "updatedAt": "2026-12-25T18:44:03Z",
   "languages": {
     "en": "en_US",
     "ko": "ko_KR",
@@ -10,9 +10,9 @@
   "scope": "Summoner's Rift",
   "files": {
     "champions": 173,
-    "items": 222,
+    "items": 209,
     "summoner_spells": 9,
     "runes": 62,
-    "combined": 466
+    "combined": 453
   }
 }
