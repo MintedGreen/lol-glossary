@@ -419,8 +419,10 @@ function bindEvents() {
     const category = button.dataset.cat;
     state.category = category;
     state.tier = "";
+    state.selected = "";
     writeUrl(true);
     renderResults();
+    renderDetail();
     window.scrollTo(0, 0);
     $("tabs").querySelector(`[data-cat="${category}"]`).focus({ preventScroll: true });
   });

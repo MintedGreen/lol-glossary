@@ -204,19 +204,10 @@ kbd { font: inherit; font-size: 0.8em; border: 1px solid var(--line); border-rad
   .trees { grid-template-columns: minmax(0, 1fr); }
 }
 
-/* Tablets and small windows: still side by side, with a compact panel */
-@media (max-width: 899px) {
-  #page { padding: 0 16px; }
-  .main, .foot { margin-right: 316px; }
-  /* One wrapping row: title, version and view on top, then search, then tabs. */
-  .top { display: flex; flex-wrap: wrap; align-items: center; gap: 0 12px; padding-top: 10px; }
-  .top-row { display: contents; }
-  .patch { margin-left: auto; font-size: 0.8rem; }
-  .search { order: 1; flex: 1 0 100%; margin-top: 8px; }
-  .search kbd { display: none; }
-  .tabs { order: 2; flex: 1 0 100%; }
-
-  .detail { right: 16px; width: 300px; }
+/* Medium windows: a narrower, compact panel so a whole champion fits without scrolling */
+@media (max-width: 1100px) {
+  .main, .foot { margin-right: 364px; }
+  .detail { width: 340px; }
   .detail.open { padding: 14px 4px 14px 14px; }
   .close { top: 6px; right: 6px; }
   .intro { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 2px 12px; padding-right: 34px; }
@@ -237,6 +228,21 @@ kbd { font: inherit; font-size: 0.8em; border: 1px solid var(--line); border-rad
   .spell-icon, .spell-icon img { width: 38px; height: 38px; margin: 0; }
   .desc { margin-top: 12px; padding-top: 12px; }
   .tt { margin-top: 8px; line-height: 1.55; }
+}
+
+/* Tablets and small windows: still side by side, with a stacked header */
+@media (max-width: 899px) {
+  #page { padding: 0 16px; }
+  .main, .foot { margin-right: 316px; }
+  /* One wrapping row: title, version and view on top, then search, then tabs. */
+  .top { display: flex; flex-wrap: wrap; align-items: center; gap: 0 12px; padding-top: 10px; }
+  .top-row { display: contents; }
+  .patch { margin-left: auto; font-size: 0.8rem; }
+  .search { order: 1; flex: 1 0 100%; margin-top: 8px; }
+  .search kbd { display: none; }
+  .tabs { order: 2; flex: 1 0 100%; }
+
+  .detail { right: 16px; width: 300px; }
 }
 
 /* Phones: a short sheet at the bottom; the list above it stays usable */
