@@ -123,20 +123,21 @@ kbd { font: inherit; font-size: 0.8em; border: 1px solid var(--line); border-rad
 .why .n-zh_TW { font-weight: 400; }
 .why b { position: absolute; right: calc(100% + 14px); width: 40px; text-align: center; color: var(--river); }
 
-.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 6px; }
-.tile { display: flex; flex-direction: column; align-items: center; padding: 8px 4px; border-radius: 8px; text-align: center; font-size: 0.875rem; line-height: 1.25; overflow-wrap: anywhere; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: 6px 2px; }
+.grid img { width: 64px; height: 64px; }
+.tile { display: flex; flex-direction: column; align-items: center; padding: 8px 2px; border-radius: 8px; text-align: center; font-size: 0.875rem; line-height: 1.25; overflow-wrap: anywhere; }
 .tile:hover { background: var(--surface); }
 .tile[aria-current] { box-shadow: inset 0 0 0 2px var(--river); }
 .tile .n-zh_TW { margin-top: 6px; font-weight: 600; }
-.tile .n-en { color: var(--muted); font-size: 0.75rem; margin-top: 1px; }
+.tile .n-en { color: var(--muted); font-size: 0.75rem; margin-top: 1px; max-width: 100%; overflow-wrap: break-word; hyphens: auto; hyphenate-limit-chars: 14; }
 
 .trees { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 16px; padding-top: 20px; }
 .tree { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px 10px 6px; }
 .tree h2 { padding: 0 4px; }
-.slot { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); padding: 4px 0; border-top: 1px solid var(--line); }
+.slot { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 100px); justify-content: center; padding: 4px 0; border-top: 1px solid var(--line); }
 .slot .tile:hover { background: var(--paper); }
 .slot .tile[aria-current] { background: var(--tint); }
-.slot img { width: 44px; height: 44px; }
+.slot img { width: 52px; height: 52px; }
 
 .empty { padding: 64px 0; text-align: center; }
 .empty button { margin-top: 16px; padding: 8px 18px; border-radius: 8px; background: var(--river); color: var(--on-river); }
