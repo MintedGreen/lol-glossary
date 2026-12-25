@@ -31,4 +31,4 @@ This fetches the latest Data Dragon patch and writes:
 | `docs/data/glossary.js` | Embedded data loaded by the website |
 
 
-A GitHub Action runs this weekly and opens a pull request when the patch data changes. You can also trigger it from **Actions → Update glossary → Run workflow**.
+A GitHub Action runs this weekly and commits straight to `main` when the patch data changes, which republishes the site. You can also trigger it from **Actions → Update glossary → Run workflow**.
